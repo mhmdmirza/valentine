@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Dearest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff85a1;
+            --soft-white: #fff5f7;
+            --deep-blue: #0f172a;
+            --glass: rgba(15, 23, 42, 0.45);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--deep-blue);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--soft-white);
+            min-height: 100vh;
+            overflow: hidden; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Intro Overlay --- */
+        #intro-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            transition: opacity 2s ease, visibility 2s;
+        }
+
+        .intro-content {
+            max-width: 600px;
+        }
+
+        .love-poem {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            color: var(--primary-pink);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(255, 133, 161, 0.3);
+        }
+
+        .poem-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: revealLine 1.2s forwards;
+        }
+
+        .line-1 { animation-delay: 1s; }
+        .line-2 { animation-delay: 3.5s; }
+        .line-3 { animation-delay: 6s; }
+        .line-4 { 
+            animation-delay: 8.5s; 
+        }
+
+        @keyframes revealLine {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Main Page --- */
+        .video-background {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            min-width: 100%; min-height: 100%;
+            width: auto; height: auto;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: -1;
+        }
+
+        #canvas-stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            max-width: 700px;
+            padding: 2rem 1.25rem;
+            margin: 0 auto;
+            opacity: 0; 
+            transition: opacity 2.5s ease;
+        }
+
+        .heart-icon {
+            font-size: 4rem;
+            color: var(--primary-pink);
+            filter: drop-shadow(0 0 15px rgba(255, 133, 161, 0.8));
+            animation: heartbeat 1.5s ease-in-out infinite;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            45% { transform: scale(1.1); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.2rem, 10vw, 3.5rem);
+            margin: 0.5rem 0;
+            color: var(--primary-pink);
+            text-shadow: 0 0 15px rgba(255, 133, 161, 0.5);
+            line-height: 1.2;
+        }
+
+        .cute-tag {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-pink);
+            font-size: 1.8rem;
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 2.5rem 1.8rem;
+            border: 1px solid rgba(255, 133, 161, 0.2);
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            margin-top: 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .memory-slot {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 133, 161, 0.2);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Styling for the actual images */
+        .memory-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .memory-slot::after {
+            content: "♥";
+            color: var(--primary-pink);
+            opacity: 0.2;
+            font-size: 2rem;
+            position: absolute;
+            z-index: -1; /* Place behind image if image fails to load */
+        }
+
+        .sub-text {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body onclick="startMusic()">
+
+    <!-- Hidden Audio Player -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="au.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Love Letter Intro -->
+    <div id="intro-overlay">
+        <div class="intro-content">
+            <div class="love-poem">
+                <span class="poem-line line-1">Of all the stars in the night,</span>
+                <span class="poem-line line-2">none shine as bright as you.</span>
+                <span class="poem-line line-3">In every dream and every light,</span>
+                <span class="poem-line line-4" id="last-line">it's always been only you.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="bgvid.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-overlay"></div>
+    <canvas id="canvas-stars"></canvas>
+
+    <div class="main-content" id="main-content">
+        <div class="heart-icon" onclick="spawnHearts(event)">❤</div>
+        <h1>Thinking of You</h1>
+        <span class="cute-tag">For in your eyes, I’ve found the sea</span>
+        
+        <div class="feature-card">
+            <div class="gallery-grid">
+                <!-- PASTE IMAGE 1 FILENAME BELOW -->
+                <div class="memory-slot">
+                    <img src="img1.jpeg" alt="Our Memory">
+                </div>
+                <!-- PASTE IMAGE 2 FILENAME BELOW -->
+                <div class="memory-slot">
+                    <img src="img2.jpeg" alt="Our Memory">
+                </div>
+            </div>
+            <p class="sub-text">"You make every moment feel like a beautiful dream come true."</p>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        let musicStarted = false;
+
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().catch(e => console.log("Autoplay prevented"));
+                musicStarted = true;
+            }
+        }
+
+        window.addEventListener('load', () => {
+            music.play().catch(() => {});
+        });
+
+        function endIntro() {
+            const overlay = document.getElementById('intro-overlay');
+            const main = document.getElementById('main-content');
+            overlay.style.opacity = '0';
+            overlay.style.visibility = 'hidden';
+            main.style.opacity = '1';
+            document.body.style.overflow = 'auto';
+        }
+
+        const lastLine = document.getElementById('last-line');
+        lastLine.addEventListener('animationend', (e) => {
+            if (e.animationName === 'revealLine') {
+                setTimeout(endIntro, 2500);
+            }
+        });
+
+        setTimeout(endIntro, 15000);
+
+        const canvas = document.getElementById('canvas-stars');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            stars = Array.from({length: 100}, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 1.5,
+                opacity: Math.random(),
+                speed: 0.005 + Math.random() * 0.01
+            }));
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(s => {
+                ctx.fillStyle = `rgba(255, 255, 255, ${s.opacity})`;
+                ctx.beginPath(); 
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); 
+                ctx.fill();
+                s.opacity += s.speed;
+                if(s.opacity > 1 || s.opacity < 0) s.speed = -s.speed;
+            });
+            requestAnimationFrame(drawStars);
+        }
+
+        function spawnHearts(e) {
+            const x = e ? e.clientX : window.innerWidth / 2;
+            const y = e ? e.clientY : window.innerHeight / 2;
+            for(let i=0; i<15; i++) {
+                const h = document.createElement('div');
+                h.style.position = 'fixed'; 
+                h.style.left = x + 'px'; 
+                h.style.top = y + 'px';
+                h.style.color = '#ff85a1'; 
+                h.style.pointerEvents = 'none'; 
+                h.innerText = '❤';
+                h.style.zIndex = '1000';
+                h.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                document.body.appendChild(h);
+                
+                h.animate([
+                    { opacity: 1, transform: 'translate(0,0) scale(1)' },
+                    { opacity: 0, transform: `translate(${(Math.random()-0.5)*400}px, ${-200 - Math.random()*200}px) scale(0)` }
+                ], { duration: 1500, easing: 'ease-out' }).onfinish = () => h.remove();
+            }
+        }
+
+        window.addEventListener('resize', resize);
+        window.addEventListener('load', () => { 
+            resize(); 
+            drawStars(); 
+        });
+    </script>
+</body>
+</html>
